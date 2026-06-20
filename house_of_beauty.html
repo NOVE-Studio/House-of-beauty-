@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House of Beauty - Salon et Spa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Italianno&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --taupe: #6B5D52;
+            --soft-beige: #F5F1EA;
+            --cream: #FFFFFF;
+            --muted-gold: #C8A968;
+            --light-gold: #E8D9B5;
+            --dark-text: #3D352E;
+            --light-text: #6B5D52;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Jost', sans-serif;
+            color: var(--dark-text);
+            line-height: 1.8;
+            background-color: var(--soft-beige);
+            overflow-x: hidden;
+            font-weight: 300;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Italianno', cursive;
+            font-weight: 400;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            background: linear-gradient(rgba(61, 53, 46, 0.45), rgba(61, 53, 46, 0.55)), url('https://images.unsplash.com/photo-1600334129128-685c5582fd35?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: var(--cream);
+            padding: 2rem;
+            animation: fadeIn 1.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+            font-size: 6rem;
+            margin-bottom: 0.5rem;
+            color: var(--light-gold);
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 2.5rem;
+            letter-spacing: 1px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.8rem;
+            background-color: var(--muted-gold);
+            color: var(--dark-text);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(200, 169, 104, 0.3);
+        }
+
+        .btn:hover {
+            background-color: var(--light-gold);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(200, 169, 104, 0.4);
+        }
+
+        /* Section styling */
+        section {
+            padding: 6rem 0;
+            text-align: center;
+        }
+
+        section h2 {
+            font-size: 3.5rem;
+            color: var(--taupe);
+            margin-bottom: 2.5rem;
+        }
+
+        section p {
+            color: var(--light-text);
+            font-size: 1.1rem;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        #about, #ambiance, #contact {
+            background-color: var(--cream);
+        }
+
+        .ambiance-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem;
+            margin-top: 3rem;
+            max-width: 950px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .ambiance-gallery img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(107, 93, 82, 0.15);
+            transition: transform 0.4s ease;
+        }
+
+        .ambiance-gallery img:hover {
+            transform: scale(1.03);
+        }
+
+        #services, #why-choose-us {
+            background-color: var(--soft-beige);
+        }
+
+        /* Services Grid */
+        .services-grid, .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .service-card, .why-card {
+            background: var(--cream);
+            padding: 2.5rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(107, 93, 82, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 3px solid var(--muted-gold);
+        }
+
+        .service-card:hover, .why-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(107, 93, 82, 0.12);
+        }
+
+        .service-card h3, .why-card h3 {
+            font-size: 2rem;
+            color: var(--taupe);
+            margin-bottom: 1rem;
+        }
+
+        .service-card p, .why-card p {
+            font-size: 0.98rem;
+            color: var(--light-text);
+        }
+
+        .why-grid .why-card {
+            background: var(--soft-beige);
+        }
+
+        /* Contact */
+        .contact-address {
+            font-size: 1.1rem;
+            color: var(--light-text);
+            margin-bottom: 1.5rem;
+        }
+
+        .map-container {
+            width: 100%;
+            max-width: 800px;
+            height: 350px;
+            margin: 2rem auto 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(107, 93, 82, 0.1);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .map-fallback {
+            display: block;
+            text-align: center;
+            margin-top: 0.8rem;
+            color: var(--taupe);
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--taupe);
+            color: var(--soft-beige);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3.5rem; }
+            .hero p { font-size: 1rem; }
+            section h2 { font-size: 2.4rem; }
+            section { padding: 4rem 0; }
+            .container { padding: 0 1.2rem; }
+            .map-container { height: 260px; }
+            .ambiance-gallery {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .ambiance-gallery img {
+                height: 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1>House of Beauty</h1>
+            <p>Votre évasion beauté commence ici.</p>
+            <a href="https://wa.me/22226310111" target="_blank" class="btn">Réservez via WhatsApp</a>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+        <div class="container">
+            <h2>À Propos de Nous</h2>
+            <p>Depuis 5 ans, House of Beauty est votre adresse de confiance à Nouakchott, Avenue Moktar Ould Daddah, dédiée à la beauté et au bien-être. Nous avons bâti notre réputation sur un service exceptionnel et une atmosphère calme et raffinée, où chaque visite est une expérience de pur plaisir.</p>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+        <div class="container">
+            <h2>Nos Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Pédicure & Manucure</h3>
+                    <p>Détendez-vous dans nos stations de pédicure modernes avec des soins experts pour des mains et des pieds impeccables.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Soins du Visage</h3>
+                    <p>Des traitements personnalisés pour révéler l'éclat naturel de votre peau.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Coiffure</h3>
+                    <p>Transformez votre look avec nos coiffeurs experts, des coupes aux colorations tendance.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Maquillage</h3>
+                    <p>Sublimez votre beauté pour toutes les occasions avec nos artistes maquilleurs.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Épilation</h3>
+                    <p>Des solutions d'épilation douces et efficaces pour une peau soyeuse.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Soins du Corps</h3>
+                    <p>Offrez à votre corps une expérience de relaxation et de revitalisation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ambiance -->
+    <section id="ambiance">
+        <div class="container">
+            <h2>Notre Ambiance</h2>
+            <p>Chez House of Beauty, nous avons créé un espace qui va au-delà d'un simple salon. Notre ambiance lounge, avec ses sièges moelleux et son éclairage tamisé, est conçue pour être une véritable bulle de sérénité. C'est cette atmosphère unique qui nous distingue et fait de chaque visite un moment de pur bien-être.</p>
+            <div class="ambiance-gallery">
+                <img src="https://images.unsplash.com/photo-1633681926035-009beea7c11d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Espace lounge">
+                <img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Soin spa">
+                <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Détente">
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why-choose-us">
+        <div class="container">
+            <h2>Pourquoi Nous Choisir ?</h2>
+            <div class="why-grid">
+                <div class="why-card">
+                    <h3>5 Ans d'Expérience</h3>
+                    <p>Une expertise reconnue et une clientèle fidèle à Nouakchott.</p>
+                </div>
+                <div class="why-card">
+                    <h3>Confort Élevé</h3>
+                    <p>Des installations luxueuses pour une relaxation optimale.</p>
+                </div>
+                <div class="why-card">
+                    <h3>Ambiance Premium</h3>
+                    <p>Un cadre élégant et apaisant, conçu pour votre bien-être.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <div class="container">
+            <h2>Contactez-Nous</h2>
+            <p class="contact-address">Avenue Moktar Ould Daddah, Nouakchott, Mauritanie</p>
+            <a href="https://wa.me/22226310111" target="_blank" class="btn">WhatsApp: +222 26 31 01 11</a>
+            <div class="map-container">
+                <iframe src="https://maps.google.com/maps?q=Avenue%20Moktar%20Ould%20Daddah%2C%20Nouakchott%2C%20Mauritanie&output=embed" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <a href="https://maps.google.com/maps?q=Avenue+Moktar+Ould+Daddah,+Nouakchott,+Mauritanie" target="_blank" class="map-fallback">📍 Voir sur Google Maps</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 House of Beauty. Tous droits réservés.</p>
+    </footer>
+
+</body>
+</html>
